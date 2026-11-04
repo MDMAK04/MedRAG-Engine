@@ -23,7 +23,6 @@ Inference runs on the local machine, so documents are not sent to an external se
 ## 🎥 Demonstration
 
 ### 📸 Screenshot
->>>>>>> de375a283320ac502a492ee81728b57619e4189d
 
 <p align="center">
   <img src="assets/demo.png" alt="MedRAG-Engine demo" width="800">
