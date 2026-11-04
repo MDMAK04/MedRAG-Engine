@@ -57,11 +57,17 @@ def rag_agent(question: str, pdf_names: list) -> dict:
     results = retrieve_balanced(question=question, pdf_names=pdf_names)
     
     context_parts = []
+    sources = []
     
     for result in results:
         context_parts.append(
             f"FILE: {result.get('file_name')}, PAGE: {result.get('page')}\n{result.get('text', '')}"
         )
+        
+        sources.append({
+            "file_name": result.get("file_name", "Unknown"),  # <-- Changé ici
+            "page": result.get("page", "?")
+        })
     
     context = "\n\n".join(context_parts) if context_parts else "No context retrieved."
     
@@ -69,7 +75,7 @@ def rag_agent(question: str, pdf_names: list) -> dict:
     
     return {
         "answer": answer,
-        "sources": []
+        "sources": sources
     }
 
 

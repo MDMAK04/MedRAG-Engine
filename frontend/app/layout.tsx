@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "MedIntel-AI",
+  title: "MedRAG-Engine",
   description: "Medical literature research assistant powered by RAG",
 }
 

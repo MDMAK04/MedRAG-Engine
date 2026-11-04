@@ -62,7 +62,7 @@ typing-extensions
 typing-inspection
 urllib3
 uvicorn
-uvloop
+# uvloop
 watchfiles
 websockets
 zstandard

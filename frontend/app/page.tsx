@@ -278,7 +278,7 @@ export default function Home() {
               </svg>
             </div>
             <div>
-              <div className="font-bold text-sm tracking-tight">MedIntel-AI</div>
+              <div className="font-bold text-sm tracking-tight">MedRAG-Engine</div>
               <div className="text-[11px] text-slate-500">Medical AI Platform</div>
             </div>
           </div>
@@ -473,7 +473,7 @@ export default function Home() {
                 {message.role === "assistant" && (
                   <div className="max-w-[90%] text-slate-800 leading-7 text-sm">
                     <div className="text-[11px] tracking-[0.2em] text-slate-400 mb-2">
-                      MEDINTEL-AI
+                      MedRAG-Engine
                     </div>
                     <div className="whitespace-pre-wrap">
                       {message.content}

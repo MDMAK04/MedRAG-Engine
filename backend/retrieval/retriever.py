@@ -8,6 +8,7 @@ COLLECTION_NAME = "medical_articles"
 QDRANT_URL = "http://localhost:6333"
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 5
+SCORE_THRESHOLD = 0.3 # Seuil de pertinence (0.5 = permissif, 0.7 = strict)
 
 # Création des instances globales
 _client = None
@@ -69,7 +70,7 @@ def retrieve(
         query=question_embedding,
         query_filter=query_filter,
         limit=TOP_K,
-        with_payload=True,
+        with_payload=True
     ).points
 
     formatted_results = []
@@ -77,6 +78,11 @@ def retrieve(
     for result in results:
         payload = result.payload or {}
         chunk_id = payload.get("chunk_id", "")
+
+        # NOUVEAU : Filtrer par score
+        if result.score < SCORE_THRESHOLD:
+            print(f"  [SKIP] Chunk {chunk_id} (score: {result.score:.3f} < {SCORE_THRESHOLD})")
+            continue
 
         if chunk_id in [r.get("chunk_id") for r in formatted_results]:
             continue
@@ -91,7 +97,7 @@ def retrieve(
             "path": payload.get("path"),
         })
 
-    print(f"Retrieved {len(formatted_results)} chunks")
+    print(f"Retrieved {len(formatted_results)} chunks (after threshold filtering)")
 
     return formatted_results
 
@@ -149,6 +155,11 @@ def retrieve_balanced(
             for result in results:
                 payload = result.payload or {}
                 chunk_id = payload.get("chunk_id", "")
+
+                # NOUVEAU : Filtrer par score
+                if result.score < SCORE_THRESHOLD:
+                    print(f"  [SKIP] Chunk {chunk_id} (score: {result.score:.3f} < {SCORE_THRESHOLD})")
+                    continue
 
                 if chunk_id in [r.get("chunk_id") for r in formatted_results]:
                     continue
